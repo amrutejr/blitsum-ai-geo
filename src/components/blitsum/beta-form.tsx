@@ -1,7 +1,15 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { ArrowRight, Mail } from "lucide-react";
+import * as DialogPrimitive from "@radix-ui/react-dialog";
+import { REGEXP_ONLY_DIGITS } from "input-otp";
+import { ArrowRight, Check, Mail, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { BETA_CTA_LABEL, BETA_TOTAL_SEATS, isValidEmail } from "@/config/beta";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
+import {
+  BETA_CTA_LABEL,
+  BETA_TOTAL_SEATS,
+  WAITLIST_CODE_LENGTH,
+  isValidEmail,
+} from "@/config/beta";
 import { requestWaitlistCode, verifyWaitlistCode } from "@/lib/waitlist.functions";
 
 export function SeatMeter() {
@@ -32,6 +40,7 @@ export function BetaForm({ id }: { id: string }) {
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [step, setStep] = useState<"email" | "code" | "done">("email");
+  const [modalOpen, setModalOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [invalid, setInvalid] = useState(false);
   const [pending, setPending] = useState(false);
@@ -59,8 +68,10 @@ export function BetaForm({ id }: { id: string }) {
       await requestWaitlistCode({ data: { email: normalizedEmail } });
       setEmail(normalizedEmail);
       setStep("code");
+      setCode("");
+      setModalOpen(true);
       setResendSeconds(60);
-      setMessage(`We sent an eight-digit code to ${normalizedEmail}.`);
+      setMessage("");
     } catch (error) {
       setInvalid(true);
       setMessage(errorMessage(error));
@@ -69,11 +80,11 @@ export function BetaForm({ id }: { id: string }) {
     }
   }
 
-  async function verifyCode(event: FormEvent) {
-    event.preventDefault();
-    if (!/^\d{8}$/.test(code)) {
+  async function verifyCode(value: string) {
+    if (pending) return;
+    if (!/^\d{4}$/.test(value)) {
       setInvalid(true);
-      setMessage("Enter the eight-digit code from your email.");
+      setMessage("Enter the four-digit code from your email.");
       return;
     }
 
@@ -81,17 +92,23 @@ export function BetaForm({ id }: { id: string }) {
     setInvalid(false);
     setMessage("");
     try {
-      await verifyWaitlistCode({ data: { email, code } });
+      await verifyWaitlistCode({ data: { email, code: value } });
       setStep("done");
-      setMessage(
-        "Email verified. You're on the Blitsum waitlist. We'll contact you when access is ready.",
-      );
+      setMessage("");
     } catch (error) {
       setInvalid(true);
       setMessage(errorMessage(error));
     } finally {
       setPending(false);
     }
+  }
+
+  function changeEmail() {
+    setModalOpen(false);
+    setStep("email");
+    setCode("");
+    setMessage("");
+    setInvalid(false);
   }
 
   return (
@@ -124,66 +141,142 @@ export function BetaForm({ id }: { id: string }) {
         </form>
       )}
 
-      {step === "code" && (
-        <>
-          <form
-            className={`beta-form ${invalid ? "invalid" : ""}`}
-            noValidate
-            onSubmit={verifyCode}
-          >
-            <Mail size={17} aria-hidden="true" />
-            <label className="sr-only" htmlFor={`${id}-code`}>
-              Eight-digit verification code
-            </label>
-            <input
-              id={`${id}-code`}
-              className="beta-code-input"
-              type="text"
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              pattern="[0-9]{8}"
-              maxLength={8}
-              placeholder="8-digit code"
-              value={code}
-              onChange={(event) => {
-                setCode(event.target.value.replace(/\D/g, "").slice(0, 8));
-                setMessage("");
-                setInvalid(false);
-              }}
-              aria-invalid={invalid}
-              aria-describedby={`${id}-status`}
-              required
-            />
-            <Button type="submit" variant="beta" disabled={pending}>
-              {pending ? "VERIFYING" : "VERIFY CODE"}
-              <ArrowRight size={15} />
-            </Button>
-          </form>
-          <div className="beta-code-actions">
-            <button type="button" onClick={() => setStep("email")} disabled={pending}>
-              Change email
-            </button>
-            <button
-              type="button"
-              onClick={() => void sendCode()}
-              disabled={pending || resendSeconds > 0}
-            >
-              {resendSeconds > 0 ? `Resend in ${resendSeconds}s` : "Send a new code"}
-            </button>
-          </div>
-        </>
+      {step === "code" && !modalOpen && (
+        <button className="beta-continue" type="button" onClick={() => setModalOpen(true)}>
+          Enter verification code <ArrowRight size={15} />
+        </button>
       )}
-
-      {step === "done" && <div className="beta-success">You're on the waitlist ✓</div>}
+      {step === "done" && <div className="beta-success">You're in ✓</div>}
       <p
         id={`${id}-status`}
         className={`form-status ${invalid ? "form-error" : ""}`}
         aria-live="polite"
       >
-        {message}
+        {step === "email" ? message : ""}
       </p>
       <SeatMeter />
       <p className="privacy-note">No spam. We’ll email you when your seat is ready.</p>
+
+      <DialogPrimitive.Root
+        open={modalOpen}
+        onOpenChange={(open) => !pending && setModalOpen(open)}
+      >
+        <DialogPrimitive.Portal>
+          <DialogPrimitive.Overlay className="beta-dialog-overlay" />
+          <DialogPrimitive.Content
+            className="beta-dialog"
+            aria-describedby={`${id}-dialog-description`}
+          >
+            <DialogPrimitive.Close
+              className="beta-dialog-close"
+              aria-label="Close verification"
+              disabled={pending}
+            >
+              <X size={18} />
+            </DialogPrimitive.Close>
+            {step === "code" ? (
+              <>
+                <div className="beta-dialog-icon">
+                  <Mail size={23} aria-hidden="true" />
+                </div>
+                <span className="beta-dialog-eyebrow">ONE QUICK CHECK</span>
+                <DialogPrimitive.Title className="beta-dialog-title">
+                  Check your inbox.
+                </DialogPrimitive.Title>
+                <DialogPrimitive.Description
+                  id={`${id}-dialog-description`}
+                  className="beta-dialog-description"
+                >
+                  Enter the four-digit code we sent to <strong>{email}</strong>
+                </DialogPrimitive.Description>
+                <form
+                  className="beta-dialog-form"
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    void verifyCode(code);
+                  }}
+                >
+                  <InputOTP
+                    id={`${id}-code`}
+                    maxLength={WAITLIST_CODE_LENGTH}
+                    pattern={REGEXP_ONLY_DIGITS}
+                    value={code}
+                    onChange={(value) => {
+                      setCode(value);
+                      setMessage("");
+                      setInvalid(false);
+                    }}
+                    onComplete={(value) => void verifyCode(value)}
+                    autoFocus
+                    disabled={pending}
+                    aria-label="Four-digit verification code"
+                    aria-invalid={invalid}
+                    aria-describedby={`${id}-dialog-status`}
+                    containerClassName="beta-otp-container"
+                  >
+                    <InputOTPGroup className="beta-otp-group">
+                      {Array.from({ length: WAITLIST_CODE_LENGTH }, (_, index) => (
+                        <InputOTPSlot className="beta-otp-slot" index={index} key={index} />
+                      ))}
+                    </InputOTPGroup>
+                  </InputOTP>
+                  <p
+                    id={`${id}-dialog-status`}
+                    className={`beta-dialog-status${invalid ? " is-error" : ""}`}
+                    aria-live="polite"
+                  >
+                    {pending ? "Checking your code…" : message}
+                  </p>
+                  <Button
+                    type="submit"
+                    variant="betaDark"
+                    className="beta-dialog-submit"
+                    disabled={pending || code.length !== WAITLIST_CODE_LENGTH}
+                  >
+                    {pending ? "VERIFYING" : "VERIFY EMAIL"} <ArrowRight size={16} />
+                  </Button>
+                </form>
+                <div className="beta-dialog-actions">
+                  <button type="button" onClick={changeEmail} disabled={pending}>
+                    Change email
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void sendCode()}
+                    disabled={pending || resendSeconds > 0}
+                  >
+                    {resendSeconds > 0 ? `Resend in ${resendSeconds}s` : "Send a new code"}
+                  </button>
+                </div>
+              </>
+            ) : (
+              <div className="beta-dialog-done">
+                <div className="beta-dialog-icon is-success">
+                  <Check size={26} aria-hidden="true" />
+                </div>
+                <span className="beta-dialog-eyebrow">EMAIL VERIFIED</span>
+                <DialogPrimitive.Title className="beta-dialog-title">
+                  You’re in.
+                </DialogPrimitive.Title>
+                <DialogPrimitive.Description
+                  id={`${id}-dialog-description`}
+                  className="beta-dialog-description"
+                >
+                  You’re on the Blitsum waitlist. We’ll email you when access is ready.
+                </DialogPrimitive.Description>
+                <Button
+                  type="button"
+                  variant="betaDark"
+                  className="beta-dialog-submit"
+                  onClick={() => setModalOpen(false)}
+                >
+                  BACK TO SITE <ArrowRight size={16} />
+                </Button>
+              </div>
+            )}
+          </DialogPrimitive.Content>
+        </DialogPrimitive.Portal>
+      </DialogPrimitive.Root>
     </div>
   );
 }

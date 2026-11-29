@@ -10,6 +10,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         beta: "beta-button",
+        betaDark: "beta-dark-button",
         connector: "connector-button",
         faq: "faq-button",
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",

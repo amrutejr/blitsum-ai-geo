@@ -1,6 +1,6 @@
 # Blitsum
 
-Blitsum is a landing page for an SEO and AI-search visibility agent. Product previews are illustrative; beta waitlist signup uses Supabase Auth and a private Supabase table.
+Blitsum is a landing page for an SEO and AI-search visibility agent. Product previews are illustrative; beta waitlist signup uses a four-digit email code, a Supabase Edge Function, and a private Supabase table.
 
 ## Development
 
@@ -13,10 +13,10 @@ Run `npm run build` for a production build and `npm test` for the test suite.
 
 ## Beta waitlist setup
 
-1. Create a Supabase project. In its SQL Editor, run [`supabase/waitlist.sql`](supabase/waitlist.sql). This creates a private waitlist table. Its access policy permits only a verified account to add its own email address.
-2. In Supabase Authentication, keep the Email provider and **Confirm email** enabled. Paste [`emails/beta-code.html`](emails/beta-code.html) into both the **Confirm signup** and **Magic link / OTP** email templates. Both must include `{{ .Token }}` so new and returning addresses receive a code.
-3. Create a Resend account, verify a sending domain, and create an API key. In Supabase Authentication → SMTP Settings, enable custom SMTP with host `smtp.resend.com`, port `465`, username `resend`, password set to the Resend API key, and a From address on your verified domain. Resend sends the Supabase verification emails; no Resend key belongs in this repository or Vercel environment variables.
-4. Copy `.env.example` to `.env.local` for local development. Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` from the Supabase project settings. Add the same two variables to Vercel project settings for Production and Preview. The application does not need a Supabase secret key.
-5. Start the app with `npm run dev` and complete a signup using a real inbox. Confirm that the email arrives, the six-digit code succeeds, and one row appears in `public.waitlist`. Test requesting a second code and rejoining with the same email.
+1. Create a Supabase project. Run [`supabase/waitlist.sql`](supabase/waitlist.sql), then [`supabase/waitlist-four-digit.sql`](supabase/waitlist-four-digit.sql), then [`supabase/waitlist-rate-history.sql`](supabase/waitlist-rate-history.sql). These migrations preserve existing signups and add private code challenges with send and verification limits.
+2. Deploy [`supabase/functions/beta-waitlist/index.ts`](supabase/functions/beta-waitlist/index.ts) as a Supabase Edge Function named `beta-waitlist`, with JWT verification disabled for anonymous beta signup. The function validates requests and uses the automatically supplied `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` inside Supabase only.
+3. Verify `verify.blitsum.com` in Resend. Create a sending-only API key restricted to that domain and save it as the `RESEND_API_KEY` Edge Function secret in Supabase. The key must not be added to this repository or Vercel.
+4. Copy `.env.example` to `.env.local` for local development. Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` from Supabase project settings. Add those same values to Vercel Production and Preview environments. The site server calls the Edge Function; the browser never receives a secret key.
+5. Start the app with `npm run dev` and complete a signup using a real inbox. Confirm the four-digit code arrives, the popup shows “You’re in” only after verification, and one row appears in `public.waitlist`.
 
-The form records a verified waitlist entry, not a reserved beta seat. Supabase Auth limits code requests and expiry; review its email rate limits before launch. Keep the Resend domain and SMTP configuration active for delivery.
+The form records a verified waitlist entry, not a reserved beta seat. Codes expire after 10 minutes, allow five verification attempts, and can be sent at most once per minute and five times per hour to an address. The function also caps total sends at 200 per hour.

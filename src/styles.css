@@ -60,6 +60,10 @@
   --dashboard-border: oklch(0.9 0.004 265);
   --dashboard-chart: oklch(0.48 0.05 258);
   --dashboard-positive: oklch(0.48 0.105 157);
+  --beta-dialog-background: oklch(0.99 0.002 265);
+  --beta-dialog-foreground: oklch(0.19 0.006 265);
+  --beta-dialog-muted: oklch(0.49 0.008 265);
+  --beta-dialog-border: oklch(0.88 0.006 265);
   --agent-review: oklch(0.58 0.17 250);
   --agent-write: oklch(0.57 0.16 320);
   --agent-send: oklch(0.51 0.13 160);
@@ -251,6 +255,16 @@
 .beta-button:hover svg {
   transform: translateX(2px);
 }
+.beta-dark-button {
+  color: var(--beta-dialog-background);
+  background: var(--beta-dialog-foreground);
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.beta-dark-button:hover:not(:disabled) {
+  background: color-mix(in oklch, var(--beta-dialog-foreground) 80%, var(--beta-dialog-muted));
+}
 .mobile-menu {
   display: none;
 }
@@ -414,6 +428,211 @@
   font-size: 12px;
   text-align: center;
 }
+.beta-continue {
+  width: 100%;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  color: var(--foreground);
+  background: var(--card);
+  cursor: pointer;
+  font-size: 12px;
+}
+.beta-continue:hover {
+  border-color: var(--muted-foreground);
+}
+.beta-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: oklch(0.07 0.005 265 / 0.58);
+  backdrop-filter: blur(13px);
+  -webkit-backdrop-filter: blur(13px);
+  animation: beta-dialog-fade 0.25s ease-out;
+}
+.beta-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 101;
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  padding: 36px 34px 30px;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--beta-dialog-border);
+  border-radius: 22px;
+  outline: none;
+  color: var(--beta-dialog-foreground);
+  background: var(--beta-dialog-background);
+  box-shadow: 0 30px 100px oklch(0 0 0 / 0.45);
+  text-align: center;
+  animation: beta-dialog-pop 0.3s var(--ease);
+}
+.beta-dialog-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--beta-dialog-muted);
+  background: transparent;
+  cursor: pointer;
+}
+.beta-dialog-close:hover {
+  color: var(--beta-dialog-foreground);
+  background: oklch(0.91 0.005 265);
+}
+.beta-dialog-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 25px;
+  border: 1px solid var(--beta-dialog-border);
+  border-radius: 17px;
+  background: oklch(0.965 0.002 265);
+}
+.beta-dialog-icon.is-success {
+  color: oklch(0.42 0.12 158);
+  background: oklch(0.95 0.04 158);
+  border-color: oklch(0.88 0.05 158);
+}
+.beta-dialog-eyebrow {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--beta-dialog-muted);
+  font: 10px var(--font-mono);
+  letter-spacing: 0.14em;
+}
+.beta-dialog-title {
+  font-family: var(--font-serif);
+  font-size: 43px;
+  font-weight: 400;
+  line-height: 1.05;
+}
+.beta-dialog-description {
+  margin: 13px auto 0;
+  max-width: 320px;
+  color: var(--beta-dialog-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.beta-dialog-description strong {
+  display: block;
+  color: var(--beta-dialog-foreground);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.beta-dialog-form {
+  margin-top: 27px;
+}
+.beta-otp-container,
+.beta-otp-group {
+  justify-content: center;
+  gap: 10px;
+}
+.beta-otp-slot {
+  width: 58px;
+  height: 64px;
+  border: 1px solid var(--beta-dialog-border);
+  border-radius: 12px;
+  color: var(--beta-dialog-foreground);
+  background: oklch(0.98 0.002 265);
+  font: 30px var(--font-mono);
+  box-shadow: none;
+}
+.beta-otp-slot:first-child,
+.beta-otp-slot:last-child {
+  border-radius: 12px;
+}
+.beta-otp-slot:has([class*="animate-caret-blink"]) {
+  border-color: var(--beta-dialog-foreground);
+}
+.beta-dialog-status {
+  min-height: 20px;
+  margin: 12px 0 6px;
+  color: var(--beta-dialog-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.beta-dialog-status.is-error {
+  color: oklch(0.53 0.17 25);
+}
+.beta-dialog-submit {
+  width: 100%;
+  height: 46px;
+  margin-top: 8px;
+}
+.beta-dialog-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+}
+.beta-dialog-actions button {
+  border: 0;
+  padding: 0;
+  color: var(--beta-dialog-muted);
+  background: none;
+  cursor: pointer;
+  font-size: 11px;
+}
+.beta-dialog-actions button:hover:not(:disabled) {
+  color: var(--beta-dialog-foreground);
+}
+.beta-dialog-actions button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.beta-dialog-done .beta-dialog-submit {
+  margin-top: 28px;
+}
+@keyframes beta-dialog-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes beta-dialog-pop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .beta-dialog,
+  .beta-dialog-overlay {
+    animation: none;
+  }
+}
+@media (max-width: 420px) {
+  .beta-dialog {
+    padding: 34px 20px 26px;
+  }
+  .beta-otp-slot {
+    width: 52px;
+    height: 58px;
+  }
+  .beta-otp-container,
+  .beta-otp-group {
+    gap: 8px;
+  }
+}
 .seat-meter {
   margin: 17px 5px 0;
 }
@@ -463,6 +682,37 @@
   color: var(--subtle);
   margin: 43px 0 20px;
   letter-spacing: 1.3px;
+}
+.hero-parody-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  margin: 22px auto 0;
+  padding: 5px 13px 5px 6px;
+  border: 1px solid oklch(1 0 0 / 0.4);
+  border-radius: 100px;
+  color: var(--foreground);
+  background: oklch(1 0 0 / 0.035);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.hero-parody-mark {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  color: var(--background);
+  background: var(--foreground);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+}
+.hero-parody-badge em {
+  font-style: normal;
+  color: var(--muted-foreground);
 }
 .caption-line {
   width: 35px;

@@ -39,6 +39,14 @@ export function Hero() {
           <div id="join">
             <BetaForm id="hero" />
           </div>
+          <div className="hero-parody-badge" aria-label="Not Backed by Y Combinator yet">
+            <span className="hero-parody-mark" aria-hidden="true">
+              Y
+            </span>
+            <span>
+              Not Backed by Y Combinator <em>(yet)</em>
+            </span>
+          </div>
           <div className="hero-agent-field" aria-label="Illustrative agent activity">
             <div className="hero-orbit hero-orbit-one" aria-hidden="true" />
             <div className="hero-orbit hero-orbit-two" aria-hidden="true" />
