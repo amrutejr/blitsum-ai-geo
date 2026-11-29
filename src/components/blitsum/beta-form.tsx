@@ -60,7 +60,7 @@ export function BetaForm({ id }: { id: string }) {
       setEmail(normalizedEmail);
       setStep("code");
       setResendSeconds(60);
-      setMessage(`We sent a six-digit code to ${normalizedEmail}.`);
+      setMessage(`We sent an eight-digit code to ${normalizedEmail}.`);
     } catch (error) {
       setInvalid(true);
       setMessage(errorMessage(error));
@@ -71,9 +71,9 @@ export function BetaForm({ id }: { id: string }) {
 
   async function verifyCode(event: FormEvent) {
     event.preventDefault();
-    if (!/^\d{6}$/.test(code)) {
+    if (!/^\d{8}$/.test(code)) {
       setInvalid(true);
-      setMessage("Enter the six-digit code from your email.");
+      setMessage("Enter the eight-digit code from your email.");
       return;
     }
 
@@ -133,7 +133,7 @@ export function BetaForm({ id }: { id: string }) {
           >
             <Mail size={17} aria-hidden="true" />
             <label className="sr-only" htmlFor={`${id}-code`}>
-              Six-digit verification code
+              Eight-digit verification code
             </label>
             <input
               id={`${id}-code`}
@@ -141,12 +141,12 @@ export function BetaForm({ id }: { id: string }) {
               type="text"
               inputMode="numeric"
               autoComplete="one-time-code"
-              pattern="[0-9]{6}"
-              maxLength={6}
-              placeholder="6-digit code"
+              pattern="[0-9]{8}"
+              maxLength={8}
+              placeholder="8-digit code"
               value={code}
               onChange={(event) => {
-                setCode(event.target.value.replace(/\D/g, "").slice(0, 6));
+                setCode(event.target.value.replace(/\D/g, "").slice(0, 8));
                 setMessage("");
                 setInvalid(false);
               }}

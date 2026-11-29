@@ -25,7 +25,7 @@ export const faqs = [
   ],
   [
     "How do I get a seat?",
-    "Enter your email, then verify it with the six-digit code we send you. Your verified email goes on the waitlist. We’ll send access details when a beta seat is available.",
+    "Enter your email, then verify it with the eight-digit code we send you. Your verified email goes on the waitlist. We’ll send access details when a beta seat is available.",
   ],
   [
     "What happens when the 50 seats are full?",

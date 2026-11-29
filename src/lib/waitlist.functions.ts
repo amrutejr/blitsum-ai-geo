@@ -12,7 +12,7 @@ export const requestWaitlistCode = createServerFn({ method: "POST" })
   });
 
 export const verifyWaitlistCode = createServerFn({ method: "POST" })
-  .validator(z.object({ email: emailSchema, code: z.string().regex(/^\d{6}$/) }))
+  .validator(z.object({ email: emailSchema, code: z.string().regex(/^\d{8}$/) }))
   .handler(async ({ data }) => {
     const { confirmWaitlistCode } = await import("./waitlist.server");
     await confirmWaitlistCode(data.email, data.code);
