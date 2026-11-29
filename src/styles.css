@@ -358,6 +358,11 @@
 .beta-form input:focus-visible {
   outline: none;
 }
+.beta-form .beta-code-input {
+  letter-spacing: 0.16em;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
 .beta-form .beta-button {
   height: 38px;
   padding-inline: 17px;
@@ -378,6 +383,36 @@
 }
 .beta-form.invalid {
   border-color: var(--destructive);
+}
+.beta-code-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 9px 0;
+}
+.beta-code-actions button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  cursor: pointer;
+}
+.beta-code-actions button:hover:not(:disabled) {
+  color: var(--foreground);
+}
+.beta-code-actions button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.beta-success {
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 14px 18px;
+  background: var(--card);
+  color: var(--foreground);
+  font-size: 12px;
+  text-align: center;
 }
 .seat-meter {
   margin: 17px 5px 0;

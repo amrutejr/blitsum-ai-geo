@@ -25,11 +25,11 @@ export const faqs = [
   ],
   [
     "How do I get a seat?",
-    "When signups open, enter your email to request a beta seat. Seats will be assigned in signup order. This preview does not save emails or reserve seats.",
+    "Enter your email, then verify it with the six-digit code we send you. Your verified email goes on the waitlist. We’ll send access details when a beta seat is available.",
   ],
   [
     "What happens when the 50 seats are full?",
-    "New signups join the waitlist for the next batch. You’ll receive an email when access becomes available.",
+    "Verified signups stay on the waitlist for a future batch. You’ll receive an email when access becomes available.",
   ],
   [
     "What will it cost after beta?",
