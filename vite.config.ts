@@ -9,7 +9,7 @@ export default defineConfig(({ command }) => ({
     tailwindcss(),
     tanstackStart({ server: { entry: "server" } }),
     react(),
-    ...(command === "build" ? [nitro({ preset: "cloudflare-module" })] : []),
+    ...(command === "build" ? [nitro({ preset: "vercel" })] : []),
   ],
   resolve: { tsconfigPaths: true },
 }));
