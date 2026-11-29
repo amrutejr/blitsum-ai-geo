@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { ArrowUpRight, Pause, Play } from "lucide-react";
+import { Pause, Play } from "lucide-react";
+import { YCombinatorIcon } from "./brand-icons";
 import { BetaForm } from "./beta-form";
 import { Dashboard } from "./dashboard";
 import { EngineCarousel } from "./engine-carousel";
@@ -21,10 +22,11 @@ export function Hero() {
       >
         <div className="hero-grid" aria-hidden="true" />
         <div className="hero-content">
-          <div className="beta-badge">
-            <i className="live-dot" />
-            Private beta<span>·</span>50 seats
-            <ArrowUpRight size={12} />
+          <div className="hero-parody-badge" aria-label="Not Backed by Y Combinator yet">
+            <YCombinatorIcon size={23} />
+            <span>
+              Not Backed by Y Combinator <em>(yet)</em>
+            </span>
           </div>
           <h1 id="hero-title">
             Be the answer
@@ -38,14 +40,6 @@ export function Hero() {
           </p>
           <div id="join">
             <BetaForm id="hero" />
-          </div>
-          <div className="hero-parody-badge" aria-label="Not Backed by Y Combinator yet">
-            <span className="hero-parody-mark" aria-hidden="true">
-              Y
-            </span>
-            <span>
-              Not Backed by Y Combinator <em>(yet)</em>
-            </span>
           </div>
           <div className="hero-agent-field" aria-label="Illustrative agent activity">
             <div className="hero-orbit hero-orbit-one" aria-hidden="true" />
