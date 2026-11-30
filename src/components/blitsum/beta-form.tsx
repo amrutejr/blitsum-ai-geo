@@ -6,31 +6,10 @@ import { Button } from "@/components/ui/button";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import {
   BETA_CTA_LABEL,
-  BETA_TOTAL_SEATS,
   WAITLIST_CODE_LENGTH,
   isValidEmail,
 } from "@/config/beta";
 import { requestWaitlistCode, verifyWaitlistCode } from "@/lib/waitlist.functions";
-
-export function SeatMeter() {
-  return (
-    <div className="seat-meter">
-      <div className="seat-label">
-        <span>
-          <i className="live-dot" />
-          Private beta
-        </span>
-        <span>{BETA_TOTAL_SEATS} seats total</span>
-      </div>
-      <div className="seat-ticks" aria-hidden="true">
-        {Array.from({ length: BETA_TOTAL_SEATS }, (_, i) => (
-          <i key={i} />
-        ))}
-      </div>
-      <p>Early access. Founding-member pricing for beta users.</p>
-    </div>
-  );
-}
 
 function errorMessage(error: unknown) {
   return error instanceof Error ? error.message : "Something went wrong. Please try again.";
@@ -154,7 +133,6 @@ export function BetaForm({ id }: { id: string }) {
       >
         {step === "email" ? message : ""}
       </p>
-      <SeatMeter />
       <p className="privacy-note">No spam. We’ll email you when your seat is ready.</p>
 
       <DialogPrimitive.Root

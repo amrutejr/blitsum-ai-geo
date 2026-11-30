@@ -615,40 +615,6 @@
     gap: 8px;
   }
 }
-.seat-meter {
-  margin: 17px 5px 0;
-}
-.seat-label {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 10px;
-  color: var(--muted-foreground);
-}
-.seat-label > span:first-child {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-.seat-label > span:last-child {
-  font: 9px var(--font-mono);
-}
-.seat-ticks {
-  display: flex;
-  gap: 3px;
-  margin-top: 9px;
-  height: 6px;
-}
-.seat-ticks i {
-  flex: 1;
-  background: var(--accent);
-  border-radius: 1px;
-}
-.seat-meter p {
-  margin-top: 8px;
-  font-size: 9px;
-  color: var(--subtle);
-}
 .privacy-note {
   margin-top: 14px;
   text-align: center;
