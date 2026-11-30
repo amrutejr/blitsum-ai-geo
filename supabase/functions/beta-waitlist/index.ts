@@ -50,6 +50,20 @@ async function callDatabase(functionName: string, email: string, hash: string): 
   return response.json();
 }
 
+async function verifiedSignupCount() {
+  const response = await fetch(`${supabaseUrl}/rest/v1/waitlist?select=id&limit=1`, {
+    method: "HEAD",
+    headers: {
+      apikey: serviceKey!,
+      Authorization: `Bearer ${serviceKey}`,
+      Prefer: "count=exact",
+    },
+  });
+  const match = response.headers.get("content-range")?.match(/\/(\d+)$/);
+  if (!response.ok || !match) throw new Error("count_unavailable");
+  return Number(match[1]);
+}
+
 function escapeHtml(value: string) {
   return value.replace(
     /[&<>"']/g,
@@ -86,6 +100,14 @@ async function sendEmail(email: string, code: string) {
 }
 
 Deno.serve(async (request) => {
+  if (request.method === "GET") {
+    if (!supabaseUrl || !serviceKey) return json({ error: "Waitlist is not configured" }, 503);
+    try {
+      return json({ count: await verifiedSignupCount() });
+    } catch {
+      return json({ error: "Waitlist count is temporarily unavailable" }, 503);
+    }
+  }
   if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
   if (Number(request.headers.get("content-length") ?? 0) > 2048)
     return json({ error: "Invalid request" }, 413);

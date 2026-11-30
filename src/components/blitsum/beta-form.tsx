@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { REGEXP_ONLY_DIGITS } from "input-otp";
 import { ArrowRight, Check, Mail, X } from "lucide-react";
@@ -6,16 +7,67 @@ import { Button } from "@/components/ui/button";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import {
   BETA_CTA_LABEL,
+  BETA_TOTAL_SEATS,
   WAITLIST_CODE_LENGTH,
   isValidEmail,
 } from "@/config/beta";
-import { requestWaitlistCode, verifyWaitlistCode } from "@/lib/waitlist.functions";
+import {
+  getVerifiedWaitlistCount,
+  requestWaitlistCode,
+  verifyWaitlistCode,
+} from "@/lib/waitlist.functions";
+
+const waitlistCountKey = ["verified-waitlist-count"];
+
+export function SeatMeter() {
+  const { data, isError } = useQuery({
+    queryKey: waitlistCountKey,
+    queryFn: getVerifiedWaitlistCount,
+    staleTime: 15_000,
+    refetchInterval: 30_000,
+  });
+  const count = data?.count;
+  const filled = Math.min(count ?? 0, BETA_TOTAL_SEATS);
+
+  return (
+    <div className="seat-meter">
+      <div className="seat-label">
+        <span>
+          <i className="live-dot" />
+          Verified waitlist signups
+        </span>
+        <span>
+          {count === undefined
+            ? isError
+              ? "Count unavailable"
+              : "Checking…"
+            : `${count} / ${BETA_TOTAL_SEATS}`}
+        </span>
+      </div>
+      <div
+        className="seat-ticks"
+        role="progressbar"
+        aria-label="Verified waitlist signups toward 50 beta seats"
+        aria-valuemin={0}
+        aria-valuemax={BETA_TOTAL_SEATS}
+        aria-valuenow={count === undefined ? undefined : filled}
+        aria-valuetext={count === undefined ? "Count unavailable" : `${count} verified signups`}
+      >
+        {Array.from({ length: BETA_TOTAL_SEATS }, (_, index) => (
+          <i className={index < filled ? "is-filled" : ""} key={index} />
+        ))}
+      </div>
+      <p>Joining the waitlist does not reserve a beta seat.</p>
+    </div>
+  );
+}
 
 function errorMessage(error: unknown) {
   return error instanceof Error ? error.message : "Something went wrong. Please try again.";
 }
 
 export function BetaForm({ id }: { id: string }) {
+  const queryClient = useQueryClient();
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [step, setStep] = useState<"email" | "code" | "done">("email");
@@ -72,6 +124,7 @@ export function BetaForm({ id }: { id: string }) {
     setMessage("");
     try {
       await verifyWaitlistCode({ data: { email, code: value } });
+      void queryClient.invalidateQueries({ queryKey: waitlistCountKey });
       setStep("done");
       setMessage("");
     } catch (error) {
@@ -133,7 +186,8 @@ export function BetaForm({ id }: { id: string }) {
       >
         {step === "email" ? message : ""}
       </p>
-      <p className="privacy-note">No spam. We’ll email you when your seat is ready.</p>
+      <SeatMeter />
+      <p className="privacy-note">No spam. We’ll email you when access is ready.</p>
 
       <DialogPrimitive.Root
         open={modalOpen}

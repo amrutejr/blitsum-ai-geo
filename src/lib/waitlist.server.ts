@@ -44,3 +44,25 @@ export async function sendWaitlistCode(email: string) {
 export async function confirmWaitlistCode(email: string, code: string) {
   await callWaitlist("verify", email, code);
 }
+
+export async function readVerifiedWaitlistCount() {
+  const { url, publishableKey } = getConfig();
+  const response = await fetch(`${url}/functions/v1/beta-waitlist`, {
+    method: "GET",
+    headers: { apikey: publishableKey },
+    cache: "no-store",
+  });
+  if (!response.ok) throw new Error("The waitlist count is temporarily unavailable.");
+  const result: unknown = await response.json();
+  if (
+    !result ||
+    typeof result !== "object" ||
+    !("count" in result) ||
+    typeof result.count !== "number" ||
+    !Number.isSafeInteger(result.count) ||
+    result.count < 0
+  ) {
+    throw new Error("The waitlist count is temporarily unavailable.");
+  }
+  return result.count;
+}

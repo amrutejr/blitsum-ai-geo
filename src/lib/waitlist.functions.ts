@@ -18,3 +18,8 @@ export const verifyWaitlistCode = createServerFn({ method: "POST" })
     await confirmWaitlistCode(data.email, data.code);
     return { ok: true };
   });
+
+export const getVerifiedWaitlistCount = createServerFn({ method: "GET" }).handler(async () => {
+  const { readVerifiedWaitlistCount } = await import("./waitlist.server");
+  return { count: await readVerifiedWaitlistCount() };
+});
