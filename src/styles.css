@@ -300,11 +300,18 @@
   font-family: var(--font-serif);
   font-size: 84px;
   line-height: 1.03;
-  margin: 25px 0 21px;
+  margin: 25px 0 16px;
   animation: fade-up 0.8s 0.08s var(--ease) both;
 }
 .hero h1 em {
   color: var(--muted-foreground);
+}
+.hero-job {
+  font-size: 18px;
+  color: var(--foreground);
+  line-height: 1.5;
+  margin: 0 0 12px;
+  animation: fade-up 0.8s 0.12s var(--ease) both;
 }
 .hero-subhead {
   font-size: 15px;
@@ -376,6 +383,20 @@
 }
 .form-error {
   color: var(--destructive);
+}
+.beta-seat-note {
+  margin: 10px 5px 0;
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+}
+.beta-offer {
+  margin: 8px 5px 0;
+  text-align: center;
+  font-size: 11px;
+  color: var(--subtle);
+  line-height: 1.65;
 }
 .beta-form.invalid {
   border-color: var(--destructive);
@@ -648,11 +669,6 @@
 }
 .seat-ticks i.is-filled {
   background: var(--positive);
-}
-.seat-meter p {
-  margin-top: 8px;
-  font-size: 9px;
-  color: var(--subtle);
 }
 .privacy-note {
   margin-top: 14px;
@@ -3509,6 +3525,10 @@
     line-height: 1.07;
     margin-top: 26px;
   }
+  .hero-job {
+    font-size: 15px;
+    padding-inline: 30px;
+  }
   .hero-subhead {
     font-size: 12px;
     padding-inline: 30px;
@@ -3788,6 +3808,7 @@
   .hero h1 {
     font-size: 47px;
   }
+  .hero-job,
   .hero-subhead {
     padding-inline: 23px;
   }

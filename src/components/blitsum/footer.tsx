@@ -15,7 +15,7 @@ export function Footer() {
             <br />
             <em>Get chosen.</em>
           </h2>
-          <p>50 beta seats. A head start on the way people search.</p>
+          <p>A head start on the way people search.</p>
           <BetaForm id="final" />
         </div>
       </section>

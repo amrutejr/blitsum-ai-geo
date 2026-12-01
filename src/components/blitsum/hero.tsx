@@ -33,6 +33,7 @@ export function Hero() {
             <br />
             everywhere people <em>search.</em>
           </h1>
+          <p className="hero-job">Get your SaaS recommended in ChatGPT and found on Google.</p>
           <p className="hero-subhead">
             Your always-on agent for Google and AI search.
             <br className="desktop-break" /> It fixes your site, grows your presence, and proves the

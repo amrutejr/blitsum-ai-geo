@@ -17,16 +17,23 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Your always-on AI agent for SEO and AI search visibility. Connect your tools, improve your website, and track rankings across ChatGPT, Claude, Gemini and Perplexity.",
+          "Get your SaaS recommended in ChatGPT and found on Google. Blitsum is your always-on agent for SaaS SEO and AI-answer visibility across ChatGPT, Claude, Gemini, and Perplexity.",
       },
       { property: "og:title", content: "Blitsum — Be the answer everywhere people search" },
       {
         property: "og:description",
         content:
-          "Less busywork. More visibility. Meet your always-on agent for Google and AI search. Private beta: 50 seats.",
+          "Get your SaaS recommended in ChatGPT and found on Google. Always-on SaaS SEO and AI-answer visibility. Private beta: 50 seats.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "Blitsum" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Blitsum — Be the answer everywhere people search" },
+      {
+        name: "twitter:description",
+        content:
+          "Get your SaaS recommended in ChatGPT and found on Google. Always-on SaaS SEO and AI-answer visibility. Private beta: 50 seats.",
+      },
     ],
     scripts: [
       {
@@ -37,7 +44,8 @@ export const Route = createFileRoute("/")({
           name: "Blitsum",
           applicationCategory: "BusinessApplication",
           operatingSystem: "Web",
-          description: "An always-on agent for SEO, GEO and internet visibility.",
+          description:
+            "Get your SaaS recommended in ChatGPT and found on Google. An always-on agent for SaaS SEO, GEO, and AI-answer visibility.",
         }),
       },
       {
