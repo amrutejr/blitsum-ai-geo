@@ -57,7 +57,6 @@ export function SeatMeter() {
           <i className={index < filled ? "is-filled" : ""} key={index} />
         ))}
       </div>
-      <p>Joining the waitlist does not reserve a beta seat.</p>
     </div>
   );
 }
@@ -185,6 +184,11 @@ export function BetaForm({ id }: { id: string }) {
         aria-live="polite"
       >
         {step === "email" ? message : ""}
+      </p>
+      <p className="beta-seat-note">50 beta seats. Verified SaaS founders get picked first.</p>
+      <p className="beta-offer">
+        Every verified signup gets a free manual check of how ChatGPT, Perplexity, and Gemini answer
+        5 buyer questions in your category.
       </p>
       <SeatMeter />
       <p className="privacy-note">No spam. We’ll email you when access is ready.</p>

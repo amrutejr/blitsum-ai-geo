@@ -78,15 +78,27 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Blitsum" },
-      { name: "description", content: "Your always-on agent for Google and AI search visibility." },
+      {
+        name: "description",
+        content:
+          "Get your SaaS recommended in ChatGPT and found on Google. Your always-on agent for SaaS SEO and AI-answer visibility.",
+      },
       { name: "author", content: "Blitsum" },
       { property: "og:title", content: "Blitsum" },
       {
         property: "og:description",
-        content: "Your always-on agent for Google and AI search visibility.",
+        content:
+          "Get your SaaS recommended in ChatGPT and found on Google. Your always-on agent for SaaS SEO and AI-answer visibility.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "Blitsum" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Blitsum" },
+      {
+        name: "twitter:description",
+        content:
+          "Get your SaaS recommended in ChatGPT and found on Google. Your always-on agent for SaaS SEO and AI-answer visibility.",
+      },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
